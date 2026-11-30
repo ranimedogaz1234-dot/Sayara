@@ -263,7 +263,7 @@ The workflow has read-only repository permissions and uses placeholder values on
 
 ## Project structure
 
-```
+```text
 ├── assets/                 Stylesheets and images served through AssetMapper
 ├── config/
 │   ├── packages/           Bundle configuration (security, doctrine, mailer, ...)
