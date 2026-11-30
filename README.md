@@ -51,7 +51,7 @@ The project focuses on a polished, editorial interface backed by a conventional,
 ### For developers
 
 - **Preview environment** — `app:preview:seed` fills a separate `var/preview.db` with a demo fleet for local design and screenshot work. It refuses to run against any other database.
-- **Automated quality checks** — PHPUnit, Twig/YAML/container linting and a Composer security audit run on every pull request to `main`.
+- **Automated quality checks** — PHPUnit, Twig/YAML/container linting and a Composer security audit run on every push and pull request to `main`.
 
 ---
 
