@@ -114,7 +114,7 @@ All screenshots were captured from the running application using the local previ
 
 ### Requirements
 
-- PHP **8.4** with the `pdo_sqlite`, `intl`, `mbstring`, `fileinfo` and `openssl` extensions
+- PHP **8.4** with the `ctype`, `fileinfo`, `iconv`, `intl`, `mbstring`, `openssl` and `pdo_sqlite` extensions
 - [Composer](https://getcomposer.org/)
 - Optional: the [Symfony CLI](https://symfony.com/download) and a local mail catcher such as [Mailpit](https://mailpit.axllent.org/)
 
