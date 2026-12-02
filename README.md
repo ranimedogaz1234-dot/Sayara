@@ -61,7 +61,7 @@ The project focuses on a polished, editorial interface backed by a conventional,
 |---|---|
 | Backend | PHP 8.4, Symfony 7.4 (Security, Form, Validator, Mailer, Rate Limiter, Console) |
 | Persistence | Doctrine ORM 3, Doctrine Migrations, SQLite (MySQL supported through `DATABASE_URL`) |
-| Front end | Twig, Symfony AssetMapper, CSS, JavaScript, Bootstrap 4, Chart.js (admin dashboard) |
+| Front end | Twig, Symfony AssetMapper, CSS, JavaScript, Bootstrap 4.6, Chart.js 3.9 (admin dashboard) |
 | Testing | PHPUnit 12 with an isolated SQLite test database |
 | CI | GitHub Actions |
 
