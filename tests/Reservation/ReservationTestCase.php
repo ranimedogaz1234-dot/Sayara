@@ -13,21 +13,14 @@ use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 /**
  * Shared fixtures for the reservation regression suite.
  *
- * Database isolation: this branch (test/reservations) was cut from main,
- * which does not have test/security's or fix/profile-password's test-DB
- * fixes - both unmerged. Checking the resolved Doctrine connection
- * parameters directly (no connection opened) before writing any test
- * confirmed APP_ENV=test on this plain-main branch still resolves to
- * var/data.db, the real development database, because dbname_suffix in
- * config/packages/doctrine.yaml (when@test) has no effect on a SQLite file
- * path. Rather than rely on another branch's unmerged fix,
- * phpunit.dist.xml here forces its own DATABASE_URL to
- * sqlite:///var/test_reservations.db (force="true", wins over Dotenv's
- * .env value) - verified through the real test runner with a throwaway
- * canary test before trusting it, removed afterward. bootWithFixtures()
- * below re-asserts that path on every run as a live safety net: if this
- * ever resolves to var/data.db again, every test in this suite fails
- * loudly before touching a single row of it.
+ * Database isolation: the suite runs against main's isolated test database
+ * (phpunit.dist.xml forces DATABASE_URL to sqlite:///var/test_security.db,
+ * and config/packages/doctrine.yaml's when@test URL may resolve it to
+ * var/test.db instead; both are isolated files under var/). This branch
+ * originally forced its own var/test_reservations.db because it was cut
+ * before those fixes reached main. bootWithFixtures() below re-asserts on
+ * every run that the connection points at a var/test*.db file and never at
+ * var/data.db, so the suite fails loudly before touching any real data.
  */
 abstract class ReservationTestCase extends WebTestCase
 {
@@ -48,14 +41,23 @@ abstract class ReservationTestCase extends WebTestCase
     private function assertIsolatedDatabase(EntityManagerInterface $em): void
     {
         $params = $em->getConnection()->getParams();
-        $path = $params['path'] ?? $params['url'] ?? '';
+        $path = str_replace('\\', '/', $params['path'] ?? $params['url'] ?? '');
 
-        self::assertStringContainsString(
-            'test_reservations.db',
+        // Path-based, like SecurityTestCase on main: the suite now shares
+        // main's isolated test database (phpunit.dist.xml or the when@test
+        // Doctrine URL), so the guard accepts any var/test*.db file and
+        // still refuses the real development database explicitly.
+        self::assertMatchesRegularExpression(
+            '#/var/test[^/]*\.db$#',
             $path,
-            'Refusing to run: the test suite is not connected to the isolated '
-            .'database (resolved to "'.$path.'"). This must never resolve to '
-            .'var/data.db.',
+            'Refusing to run: the test suite is not connected to an isolated '
+            .'var/test*.db file (resolved to "'.$path.'"). This must never '
+            .'resolve to var/data.db.',
+        );
+        self::assertStringNotContainsString(
+            '/data.db',
+            $path,
+            'Refusing to run: resolved to the real development database ("'.$path.'").',
         );
     }
 
