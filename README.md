@@ -243,7 +243,7 @@ Security features implemented in the application:
 - **No real payment data**: the checkout is a demonstration and does not store or forward card details.
 - **Secret hygiene**: secrets live only in git-ignored local files or environment variables, and CI uses throwaway placeholder values.
 
-Front-end libraries are loaded from public CDNs without Subresource Integrity. Self-hosting them or adding SRI hashes is recommended before a production deployment.
+Front-end libraries (Bootstrap, jQuery, Font Awesome, Chart.js and the SB Admin 2 dashboard theme) are loaded from cdnjs without Subresource Integrity. Self-hosting them or adding SRI hashes is recommended before a production deployment.
 
 ---
 
