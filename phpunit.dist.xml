@@ -26,7 +26,7 @@
             win over whatever Dotenv loads from .env, since Dotenv's
             populate() does not overwrite an already-set variable.
         -->
-        <server name="DATABASE_URL" value="sqlite:///var/test_reservations.db" force="true" />
+        <server name="DATABASE_URL" value="sqlite:///var/test_security.db" force="true" />
     </php>
 
     <testsuites>
