@@ -273,7 +273,7 @@ The workflow has read-only repository permissions and uses placeholder values on
 ├── public/                 Web root (front controller, uploaded vehicle images)
 ├── src/
 │   ├── Command/            app:create-admin, app:preview:seed
-│   ├── Controller/         Home, Security, Reservation, Payment, Profile, Voiture, User, Dashboard
+│   ├── Controller/         Dashboard, Home, Payment, Profile, Reservation, Security, User, Voiture
 │   ├── Entity/             User, Voiture (vehicle), Reservation
 │   ├── EventSubscriber/    Security headers
 │   ├── Form/               Form types with validation rules
