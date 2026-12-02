@@ -264,7 +264,9 @@ The workflow has read-only repository permissions and uses placeholder values on
 ## Project structure
 
 ```text
+├── .github/workflows/      GitHub Actions CI
 ├── assets/                 Stylesheets and images served through AssetMapper
+├── bin/                    Symfony console and PHPUnit entry points
 ├── config/
 │   ├── packages/           Bundle configuration (security, doctrine, mailer, ...)
 │   └── preview/            Demo fleet definition and photos for the preview database
@@ -280,8 +282,7 @@ The workflow has read-only repository permissions and uses placeholder values on
 │   ├── Repository/         Doctrine repositories (search, availability, featured selection)
 │   └── Twig/               Price formatting and photo-credit extensions
 ├── templates/              Twig templates (public site, account, booking, payment, admin)
-├── tests/                  PHPUnit tests (security, controllers, forms, subscribers)
-└── .github/workflows/      GitHub Actions CI
+└── tests/                  PHPUnit tests (security, controllers, forms, subscribers)
 ```
 
 ---
