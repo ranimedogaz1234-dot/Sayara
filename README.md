@@ -36,7 +36,7 @@ The project focuses on a polished, editorial interface backed by a conventional,
 - **Homepage search** — search the fleet by make, model, maximum daily price and pick-up date directly from the hero section.
 - **Vehicle catalogue** — available cars only, with free-text search, make filter, maximum daily price and sorting by price or name.
 - **Vehicle details** — specifications, daily rate and a date picker that shows the number of days and an estimated total before booking.
-- **Accounts** — registration, sign-in with an optional "keep me signed in" cookie, sign-out, and a profile page with booking history and profile editing.
+- **Accounts** — registration, sign-in with an optional one-week "keep me signed in" cookie, sign-out, and a profile page with booking history and profile editing.
 - **Reservations** — create, edit and cancel your own bookings. The total is calculated from the rental dates and the car's availability is updated automatically.
 - **Checkout** — a demonstration payment step with a booking summary, a confirmation page and an HTML confirmation email.
 - **Informational pages** — About, Contact and a photo credits page for licensed imagery.
